@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101511">
+    <title>Be Rich — Money Moves</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Be Rich home">
+          <span class="brand-mark">$</span>
+          <span>be<span class="brand-light">rich</span></span>
+        </a>
+        <div class="simulation-label"><span class="live-dot"></span> PRACTICE MODE <span class="divider">·</span> NO REAL MONEY</div>
+        <button class="reset-button" id="reset-button" type="button">Reset game</button>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">YOUR MONEY, YOUR MOVES</p>
+            <h1>Build your<br><span>own fortune.</span></h1>
+            <p class="hero-description">Start with a tap. Grow a business. Explore the market. See where your decisions take you.</p>
+          </div>
+          <div class="balance-card">
+            <div class="balance-heading"><span>YOUR BALANCE</span><span class="game-mode-label" id="game-mode-label">MEDIUM MODE</span><span class="wallet-icon">◈</span></div>
+            <div class="balance-value" id="balance">$0</div>
+            <div class="balance-footer"><span>Cash available</span><span id="income-rate">$0 / sec</span></div>
+            <div class="rank-panel">
+              <div class="rank-heading"><span>YOUR STATUS</span><strong id="player-status">Rookie</strong></div>
+              <div class="rank-progress" id="rank-progress" role="progressbar" aria-label="Progress toward next status" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="rank-progress-fill"></span></div>
+              <div class="rank-caption" id="rank-caption">Next: Side Hustler at $1,000</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="dashboard" aria-label="Money making game">
+          <div class="left-column">
+            <section class="panel hustle-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">THE FIRST MOVE</p>
+                  <h2>Make it happen</h2>
+                </div>
+                <span class="step-number">01</span>
+              </div>
+              <p class="panel-description">Every click earns cash. Keep showing up, then make each move count more.</p>
+              <button class="work-button" id="work-button" type="button">
+                <span class="work-icon">↗</span>
+                <span class="work-label">Make money</span>
+                <span class="work-amount" id="click-value">+$1</span>
+              </button>
+              <div class="upgrade-row">
+                <div class="upgrade-copy">
+                  <span class="upgrade-icon">↑</span>
+                  <div><strong>Upgrade your hustle</strong><small id="upgrade-detail">Earn more with every tap</small></div>
+                </div>
+                <button class="buy-button" id="upgrade-button" type="button">
+                  <span id="upgrade-cost">$25</span><span class="buy-arrow">→</span>
+                </button>
+              </div>
+            </section>
+
+            <section class="panel risky-deal-panel" aria-label="High-risk fictional deals">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">HIGH RISK · FICTIONAL</p>
+                  <h2>Underground deal</h2>
+                </div>
+                <span class="risk-mark">!</span>
+              </div>
+              <p class="panel-description">Take a risky mystery deal and pass an abstract memory challenge. A mistake costs all your cash and a short in-game timeout.</p>
+              <div class="risky-deal-content" id="risky-deal-content"></div>
+              <p class="risk-disclaimer">A fictional game mechanic only. No real-world instructions or activity.</p>
+            </section>
+
+            <section class="panel business-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">EARN WHILE YOU PLAN</p>
+                  <h2>Your businesses</h2>
+                </div>
+                <span class="income-pill" id="business-income">$0 / sec</span>
+              </div>
+              <p class="panel-description">Open a business to manage its team and play a shift. Walk between stations, prepare customer orders, and serve them for extra earnings.</p>
+              <div class="business-list" id="business-list"></div>
+            </section>
+          </div>
+
+          <section class="panel market-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">A LITTLE RISK, A LOT TO LEARN</p>
+                <h2>Practice market</h2>
+              </div>
+              <span class="market-status"><span class="live-dot"></span> PRACTICE SIM</span>
+            </div>
+            <p class="panel-description">Buy and sell pretend shares. Each chart shows recent simulated price movement; your portfolio can go up or down.</p>
+            <div class="market-summary">
+              <div><span>PORTFOLIO VALUE</span><strong id="portfolio-value">$0</strong></div>
+              <div><span>UNREALIZED P&amp;L</span><strong id="portfolio-pnl">$0</strong></div>
+              <button class="sell-portfolio-button" id="sell-all-stocks" type="button" disabled>Sell all stocks</button>
+            </div>
+            <div class="stock-list" id="stock-list"></div>
+            <div class="market-note"><span>ⓘ</span><p>These are real companies, but prices are randomly simulated—not live market quotes. This is not financial advice; no real investments are made.</p></div>
+          </section>
+        </section>
+      </main>
+      <footer>Small steps add up. <span>Learn by playing — not by risking real money.</span></footer>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <section class="game-start-screen" id="game-start-screen" role="dialog" aria-modal="true" aria-labelledby="start-title" aria-describedby="start-description" hidden>
+      <div class="game-start-card">
+        <a class="brand start-brand" href="#" aria-label="Be Rich">
+          <span class="brand-mark">$</span>
+          <span>be<span class="brand-light">rich</span></span>
+        </a>
+        <p class="eyebrow">SET YOUR PACE</p>
+        <h2 id="start-title">Choose your difficulty</h2>
+        <p class="start-description" id="start-description">Your choice shapes how quickly you earn, what businesses cost, and how much they bring in. You can start fresh later to choose again.</p>
+        <div class="start-difficulty-options">
+          <button class="start-difficulty easy" id="start-easy" type="button">
+            <span class="start-difficulty-name">Easy</span>
+            <span class="start-difficulty-detail">Start with $1,000; earn 50% more per tap and 30% more from businesses.</span>
+            <span class="start-difficulty-pick">Choose Easy →</span>
+          </button>
+          <button class="start-difficulty medium" id="start-medium" type="button">
+            <span class="start-difficulty-name">Medium</span>
+            <span class="start-difficulty-detail">No starting bonus; standard tap rewards, business costs, and earnings.</span>
+            <span class="start-difficulty-pick">Choose Medium →</span>
+          </button>
+          <button class="start-difficulty hard" id="start-hard" type="button">
+            <span class="start-difficulty-name">Hard</span>
+            <span class="start-difficulty-detail">Earn less, pay 25% more for businesses, and face wilder stocks.</span>
+            <span class="start-difficulty-pick">Choose Hard →</span>
+          </button>
+        </div>
+        <p class="start-note">This only changes your practice game. No real money is involved.</p>
+      </div>
+    </section>
+    <script src="game.js"></script>
+  </body>
+</html>
